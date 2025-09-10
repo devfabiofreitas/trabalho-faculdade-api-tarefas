@@ -1,0 +1,112 @@
+{
+  "info": {
+    "name": "API Tarefas - Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Criar Tarefa",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"teste criação de tarefa\",\n  \"dataEntrega\": \"01/01/2025\",\n  \"responsavel\": \"João\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/tarefas",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tarefas"]
+        }
+      }
+    },
+    {
+      "name": "Buscar Todas as Tarefas",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/tarefas",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tarefas"]
+        }
+      }
+    },
+    {
+      "name": "Buscar Tarefa por ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/tarefas/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tarefas", "1"]
+        }
+      }
+    },
+    {
+      "name": "Atualizar Tarefa",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"teste atualização de tarefa\",\n  \"dataEntrega\": \"01/10/2025\",\n  \"responsavel\": \"Maria\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/tarefas/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tarefas", "1"]
+        }
+      }
+    },
+    {
+      "name": "Remover Tarefa",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/api/tarefas/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tarefas", "1"]
+        }
+      },
+      "response": [
+        {
+          "name": "Sucesso - Retorna lista de tarefas restantes",
+          "originalRequest": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/tarefas/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tarefas", "1"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": 2,\n    \"nome\": \"Tarefa restante\",\n    \"dataEntrega\": \"15/12/2025\",\n    \"responsavel\": \"João\"\n  }\n]"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ]
+}
